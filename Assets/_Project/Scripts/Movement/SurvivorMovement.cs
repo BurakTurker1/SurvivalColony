@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -26,4 +25,16 @@ public class SurvivorMovement : MonoBehaviour
             Debug.LogWarning("Survivor NavMesh üzerinde değil!");
         }
     }
+
+public bool HasReachedDestination()
+{
+    if (agent == null || !agent.isOnNavMesh)
+        return false;
+
+    if (agent.pathPending)
+        return false;
+
+    return agent.remainingDistance <= agent.stoppingDistance + 0.1f;
+}
+
 }
