@@ -7,6 +7,7 @@ public class TaskSystemTest : MonoBehaviour
     [SerializeField] private SurvivorTaskController targetController;
     [SerializeField] private Transform targetPoint;
     [SerializeField] private SurvivorInventory targetInventory;
+    [SerializeField] private SurvivorInventory secondInventory;
     [SerializeField] private ResourceStorage targetStorage;
 
     private void Update()
@@ -39,6 +40,7 @@ public class TaskSystemTest : MonoBehaviour
         if (Keyboard.current.iKey.wasPressedThisFrame)
         {
             targetInventory.PrintInventory();
+            secondInventory.PrintInventory();
 
             Debug.Log(
                 $"Depodaki Wood: {targetStorage.GetAmount("Wood")}"

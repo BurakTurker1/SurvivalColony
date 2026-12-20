@@ -100,8 +100,8 @@ public class MovementController : MonoBehaviour
         float minY = Mathf.Min(start.y, end.y);
         float maxY = Mathf.Max(start.y, end.y);
 
-        SurvivorMovement[] survivors =
-            FindObjectsByType<SurvivorMovement>(FindObjectsSortMode.None);
+       SurvivorMovement[] survivors =
+    FindObjectsByType<SurvivorMovement>();
 
         foreach (SurvivorMovement survivor in survivors)
         {

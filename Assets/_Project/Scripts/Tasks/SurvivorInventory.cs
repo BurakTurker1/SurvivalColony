@@ -54,13 +54,21 @@ public int RemoveResource(string resourceName, int requestedAmount)
 }
 
 
-    public void PrintInventory()
-    {
-        Debug.Log($"{gameObject.name} - Envanter:");
 
-        foreach (var resource in resources)
-        {
-            Debug.Log($"{resource.Key}: {resource.Value}");
-        }
+public void PrintInventory()
+{
+    Debug.Log($"{gameObject.name} - Envanter:");
+
+    if (resources.Count == 0)
+    {
+        Debug.Log($"{gameObject.name}: Envanter boş.");
+        return;
     }
+
+    foreach (var resource in resources)
+    {
+        Debug.Log($"{resource.Key}: {resource.Value}");
+    }
+}
+
 }

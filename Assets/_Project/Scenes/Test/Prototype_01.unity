@@ -289,6 +289,8 @@ GameObject:
   - component: {fileID: 217263811}
   - component: {fileID: 217263810}
   - component: {fileID: 217263812}
+  - component: {fileID: 217263813}
+  - component: {fileID: 217263814}
   m_Layer: 0
   m_Name: Survivor_01
   m_TagString: Untagged
@@ -562,6 +564,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf07540b83bb8af498580fbdc5c3838a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorTaskController
+  automaticWoodSources:
+  - {fileID: 1279713744}
+  - {fileID: 1462581481}
+  automaticStorage: {fileID: 2052127458}
+  automaticWorkAmount: 5
+--- !u!114 &217263813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217263803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c99f71851d371244abf4c4a88ec6fef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivorInventory
+--- !u!114 &217263814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 217263803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c849bdb6c5126a24ebb894bb4b3b803d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivorWorkPriority
+  gatherWoodPriority: 3
+  deliverResourcePriority: 4
 --- !u!1 &248567931
 GameObject:
   m_ObjectHideFlags: 0
@@ -915,6 +948,8 @@ GameObject:
   - component: {fileID: 963615834}
   - component: {fileID: 963615833}
   - component: {fileID: 963615841}
+  - component: {fileID: 963615842}
+  - component: {fileID: 963615843}
   m_Layer: 0
   m_Name: Survivor_02
   m_TagString: Untagged
@@ -1188,6 +1223,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf07540b83bb8af498580fbdc5c3838a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurvivorTaskController
+  automaticWoodSources:
+  - {fileID: 1279713744}
+  - {fileID: 1462581481}
+  automaticStorage: {fileID: 2052127458}
+  automaticWorkAmount: 5
+--- !u!114 &963615842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963615832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c99f71851d371244abf4c4a88ec6fef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivorInventory
+--- !u!114 &963615843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963615832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c849bdb6c5126a24ebb894bb4b3b803d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivorWorkPriority
+  gatherWoodPriority: 3
+  deliverResourcePriority: 4
 --- !u!1 &1261952047
 GameObject:
   m_ObjectHideFlags: 0
@@ -1493,7 +1559,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TaskSystemTest
   targetController: {fileID: 217263812}
-  targetPoint: {fileID: 1462581480}
+  targetPoint: {fileID: 1279713743}
+  targetInventory: {fileID: 217263813}
+  targetStorage: {fileID: 2052127458}
 --- !u!4 &1388288334
 Transform:
   m_ObjectHideFlags: 0
@@ -1589,6 +1657,7 @@ GameObject:
   - component: {fileID: 1462581479}
   - component: {fileID: 1462581478}
   - component: {fileID: 1462581477}
+  - component: {fileID: 1462581481}
   m_Layer: 0
   m_Name: Tree_02
   m_TagString: Untagged
@@ -1691,6 +1760,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1462581481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462581476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7ea8644c1db20442a795efedb1aae9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
+  resourceName: Wood
+  availableAmount: 100
 --- !u!1 &1494932384
 GameObject:
   m_ObjectHideFlags: 0
@@ -1818,6 +1901,132 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &2052127457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2052127462}
+  - component: {fileID: 2052127461}
+  - component: {fileID: 2052127460}
+  - component: {fileID: 2052127459}
+  - component: {fileID: 2052127458}
+  m_Layer: 0
+  m_Name: Storage_01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2052127458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052127457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a8d7430545fe0a4bb20e73899b83edc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceStorage
+  maxCapacity: 500
+--- !u!65 &2052127459
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052127457}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!23 &2052127460
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052127457}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &2052127461
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052127457}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &2052127462
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052127457}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5, y: 0.5, z: -5}
+  m_LocalScale: {x: 3, y: 1, z: 3}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1829,8 +2038,9 @@ SceneRoots:
   - {fileID: 248567935}
   - {fileID: 514927696}
   - {fileID: 1279713743}
-  - {fileID: 1462581480}
   - {fileID: 217263807}
   - {fileID: 963615840}
   - {fileID: 1416504782}
   - {fileID: 1388288334}
+  - {fileID: 2052127462}
+  - {fileID: 1462581480}
