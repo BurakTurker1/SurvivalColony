@@ -11,6 +11,7 @@ public class MovementController : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float dragThreshold = 10f;
     [SerializeField] private float formationSpacing = 1.5f;
+    [SerializeField] private int maxFormationColumns = 3;
     [SerializeField] private float sampleDistance = 2f;
 
     private readonly List<SurvivorMovement> selectedSurvivors = new();
@@ -161,7 +162,6 @@ private void MoveSelectedSurvivors()
         return;
 
     Vector2 mousePosition = Mouse.current.position.ReadValue();
-
     Ray ray = mainCamera.ScreenPointToRay(mousePosition);
 
     if (!Physics.Raycast(ray, out RaycastHit hit, 1000f, groundLayer))
@@ -169,48 +169,86 @@ private void MoveSelectedSurvivors()
 
     int count = selectedSurvivors.Count;
 
-    int columns = Mathf.CeilToInt(Mathf.Sqrt(count));
+    int columns = Mathf.Min(count, maxFormationColumns);
     int rows = Mathf.CeilToInt((float)count / columns);
 
-    for (int i = 0; i < count; i++)
-    {
-        SurvivorMovement survivor = selectedSurvivors[i];
+    // Grubun mevcut merkezini hesapla.
+    Vector3 groupCenter = Vector3.zero;
+    int validCount = 0;
 
+    foreach (SurvivorMovement survivor in selectedSurvivors)
+    {
         if (survivor == null)
             continue;
 
-        int row = i / columns;
-        int column = i % columns;
+        groupCenter += survivor.transform.position;
+        validCount++;
+    }
 
-        float offsetX =
-            (column - (columns - 1) * 0.5f) * formationSpacing;
+    if (validCount == 0)
+        return;
 
-        float offsetZ =
-            (row - (rows - 1) * 0.5f) * formationSpacing;
+    groupCenter /= validCount;
 
-        Vector3 formationPosition = hit.point +
-            mainCamera.transform.right * offsetX +
-            mainCamera.transform.forward * offsetZ;
+    // Grubun hareket yönünü hesapla.
+    Vector3 movementDirection = hit.point - groupCenter;
+    movementDirection.y = 0f;
 
-        formationPosition.y = hit.point.y;
+    if (movementDirection.sqrMagnitude < 0.01f)
+        movementDirection = mainCamera.transform.forward;
 
-        if (NavMesh.SamplePosition(
-            formationPosition,
-            out NavMeshHit navHit,
-            sampleDistance,
-            NavMesh.AllAreas))
+    movementDirection.Normalize();
+
+    // Formasyonun sağ yönünü hesapla.
+    Vector3 rightDirection =
+        Vector3.Cross(Vector3.up, movementDirection).normalized;
+
+    // Formasyon hedeflerini oluştur.
+    int index = 0;
+
+    for (int row = 0; row < rows; row++)
+    {
+        for (int column = 0; column < columns; column++)
         {
-            survivor.MoveTo(navHit.position);
-        }
-        else
-        {
-            Debug.LogWarning(
-                survivor.name + " için uygun NavMesh hedefi bulunamadı."
-            );
+            if (index >= count)
+                break;
+
+            SurvivorMovement survivor = selectedSurvivors[index];
+            index++;
+
+            if (survivor == null)
+                continue;
+
+            float offsetX =
+                (column - (columns - 1) * 0.5f) * formationSpacing;
+
+            float offsetZ =
+                (row - (rows - 1) * 0.5f) * formationSpacing;
+
+            Vector3 formationPosition =
+                hit.point +
+                rightDirection * offsetX -
+                movementDirection * offsetZ;
+
+            if (NavMesh.SamplePosition(
+                formationPosition,
+                out NavMeshHit navHit,
+                sampleDistance,
+                NavMesh.AllAreas))
+            {
+                survivor.MoveTo(navHit.position);
+            }
+            else
+            {
+                Debug.LogWarning(
+                    survivor.name + " için uygun NavMesh hedefi bulunamadı."
+                );
+            }
         }
     }
 
-    Debug.Log("Formasyon hareket emri verildi. Karakter sayısı: " + count);
+    Debug.Log("Yönlü formasyon hareket emri verildi.");
 }
+
 
 }

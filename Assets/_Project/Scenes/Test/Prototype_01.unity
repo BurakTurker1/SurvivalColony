@@ -1432,6 +1432,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1416504782}
   - component: {fileID: 1416504781}
+  - component: {fileID: 1416504783}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1451,12 +1452,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dde4481231608e4f893090494cc44f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementController
-  selectionBoxUI: {fileID: 0}
+  selectionBoxUI: {fileID: 1416504783}
   mainCamera: {fileID: 27824506}
   groundLayer:
     serializedVersion: 2
     m_Bits: 1
   dragThreshold: 10
+  formationSpacing: 1.5
+  maxFormationColumns: 3
+  sampleDistance: 2
 --- !u!4 &1416504782
 Transform:
   m_ObjectHideFlags: 0
@@ -1472,6 +1476,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1416504783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1416504780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b35ec69ea86d9a44b3e916381b14196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectionBoxUI
+  boxColor: {r: 0, g: 1, b: 1, a: 0.2}
+  borderColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!1 &1462581476
 GameObject:
   m_ObjectHideFlags: 0
