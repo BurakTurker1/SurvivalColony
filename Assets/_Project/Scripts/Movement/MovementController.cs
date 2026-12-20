@@ -1,4 +1,5 @@
 
+using UnityEngine.AI;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +10,8 @@ public class MovementController : MonoBehaviour
     [SerializeField] private Camera mainCamera;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float dragThreshold = 10f;
+    [SerializeField] private float formationSpacing = 1.5f;
+    [SerializeField] private float sampleDistance = 2f;
 
     private readonly List<SurvivorMovement> selectedSurvivors = new();
 
@@ -151,25 +154,63 @@ public class MovementController : MonoBehaviour
         selectedSurvivors.Clear();
     }
 
-    private void MoveSelectedSurvivors()
+
+private void MoveSelectedSurvivors()
+{
+    if (selectedSurvivors.Count == 0)
+        return;
+
+    Vector2 mousePosition = Mouse.current.position.ReadValue();
+
+    Ray ray = mainCamera.ScreenPointToRay(mousePosition);
+
+    if (!Physics.Raycast(ray, out RaycastHit hit, 1000f, groundLayer))
+        return;
+
+    int count = selectedSurvivors.Count;
+
+    int columns = Mathf.CeilToInt(Mathf.Sqrt(count));
+    int rows = Mathf.CeilToInt((float)count / columns);
+
+    for (int i = 0; i < count; i++)
     {
-        if (selectedSurvivors.Count == 0)
-            return;
+        SurvivorMovement survivor = selectedSurvivors[i];
 
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        if (survivor == null)
+            continue;
 
-        Ray ray = mainCamera.ScreenPointToRay(mousePosition);
+        int row = i / columns;
+        int column = i % columns;
 
-        if (Physics.Raycast(ray, out RaycastHit hit, 1000f, groundLayer))
+        float offsetX =
+            (column - (columns - 1) * 0.5f) * formationSpacing;
+
+        float offsetZ =
+            (row - (rows - 1) * 0.5f) * formationSpacing;
+
+        Vector3 formationPosition = hit.point +
+            mainCamera.transform.right * offsetX +
+            mainCamera.transform.forward * offsetZ;
+
+        formationPosition.y = hit.point.y;
+
+        if (NavMesh.SamplePosition(
+            formationPosition,
+            out NavMeshHit navHit,
+            sampleDistance,
+            NavMesh.AllAreas))
         {
-            foreach (SurvivorMovement survivor in selectedSurvivors)
-            {
-                if (survivor != null)
-                    survivor.MoveTo(hit.point);
-            }
-
-            Debug.Log("Hareket emri verildi. Karakter sayısı: " +
-                      selectedSurvivors.Count);
+            survivor.MoveTo(navHit.position);
+        }
+        else
+        {
+            Debug.LogWarning(
+                survivor.name + " için uygun NavMesh hedefi bulunamadı."
+            );
         }
     }
+
+    Debug.Log("Formasyon hareket emri verildi. Karakter sayısı: " + count);
+}
+
 }
